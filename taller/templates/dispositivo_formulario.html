@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Nuevo dispositivo para {{ cliente.nombre }}</h3>
+<form method="post">{% csrf_token %}
+  <div class="mb-2"><label>Marca</label><input name="marca" class="form-control" required></div>
+  <div class="mb-2"><label>Modelo</label><input name="modelo" class="form-control"></div>
+  <div class="mb-2"><label>Serie</label><input name="serie" class="form-control"></div>
+  <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

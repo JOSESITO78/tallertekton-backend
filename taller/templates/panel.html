@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Panel</h3>
+<ul>
+  <li>Clientes: {{ clientes }}</li>
+  <li>Dispositivos: {{ dispositivos }}</li>
+  <li>Órdenes: {{ ordenes }}</li>
+</ul>
+<p>Ir a <a href="{% url 'clientes_lista' %}">Clientes</a> o <a href="{% url 'ordenes_lista' %}">Órdenes</a>.</p>
+{% endblock %}

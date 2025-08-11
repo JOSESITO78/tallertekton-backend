@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Orden #{{ ot.id }} — {{ ot.dispositivo.cliente.nombre }}</h3>
+<p><b>Equipo:</b> {{ ot.dispositivo.marca }} {{ ot.dispositivo.modelo }} — <b>Estado:</b> {{ ot.get_estado_display }}</p>
+<p><b>Problema:</b> {{ ot.problema }}</p>
+<p><b>Diagnóstico:</b> {{ ot.diagnostico|default:"-" }}</p>
+<p><b>Estimado:</b> S/ {{ ot.costo_estimado }} — <b>Final:</b> S/ {{ ot.costo_final }}</p>
+
+<div class="mb-2">
+  Cambiar estado:
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'orden_cambiar_estado' ot.id %}?a=P">En Proceso</a>
+  <a class="btn btn-sm btn-outline-success" href="{% url 'orden_cambiar_estado' ot.id %}?a=E">Listo</a>
+  <a class="btn btn-sm btn-outline-dark" href="{% url 'orden_cambiar_estado' ot.id %}?a=D">Entregado</a>
+  <a class="btn btn-sm btn-outline-info" href="{% url 'orden_imprimir' ot.id %}">Imprimible</a>
+</div>
+
+<h5>Notas</h5>
+<form method="post" class="mb-3">{% csrf_token %}
+  <div class="input-group">
+    <input name="nota" class="form-control" placeholder="Agregar nota" required>
+    <button class="btn btn-primary">Guardar</button>
+  </div>
+</form>
+
+<ul class="list-group">
+  {% for l in logs %}
+    <li class="list-group-item">
+      <small class="text-muted">{{ l.creado_en|date:"Y-m-d H:i" }} — {{ l.creado_por.username }}</small><br>
+      {{ l.nota }}
+    </li>
+  {% empty %}
+    <li class="list-group-item">Sin notas</li>
+  {% endfor %}
+</ul>
+{% endblock %}

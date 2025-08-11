@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Orden #{{ ot.id }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    h2 { margin-bottom: 0; }
+    small { color:#555; }
+    table { width:100%; border-collapse: collapse; margin-top:12px }
+    td,th { border:1px solid #ddd; padding:6px }
+  </style>
+</head>
+<body>
+  <h2>Orden de Servicio #{{ ot.id }}</h2>
+  <small>Fecha: {{ ot.creado_en|date:"Y-m-d H:i" }}</small>
+  <p><b>Cliente:</b> {{ ot.dispositivo.cliente.nombre }}<br>
+     <b>Equipo:</b> {{ ot.dispositivo.marca }} {{ ot.dispositivo.modelo }} ({{ ot.dispositivo.serie }})<br>
+     <b>Estado:</b> {{ ot.get_estado_display }}</p>
+  <p><b>Problema:</b><br>{{ ot.problema }}</p>
+  <p><b>Diagnóstico:</b><br>{{ ot.diagnostico|default:"-" }}</p>
+  <p><b>Costos:</b> Estimado S/ {{ ot.costo_estimado }} — Final S/ {{ ot.costo_final }}</p>
+  <h4>Notas</h4>
+  <table>
+    <thead><tr><th>Fecha</th><th>Usuario</th><th>Nota</th></tr></thead>
+    <tbody>
+    {% for l in logs %}
+      <tr>
+        <td>{{ l.creado_en|date:"Y-m-d H:i" }}</td>
+        <td>{{ l.creado_por.username }}</td>
+        <td>{{ l.nota }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">Sin notas</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <script>window.print()</script>
+</body>
+</html>
